@@ -1,0 +1,141 @@
+<html>
+<head>
+    <title>Detailed Registration Form</title>
+    <style>
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<h2>Detailed Registration Form</h2>
+<form onsubmit="return validateForm()">
+Full Name:<br>
+<input type="text" id="name"><br>
+<span id="nameError" class="error"></span><br><br>
+Username:<br>
+<input type="text" id="username"><br>
+<span id="usernameError" class="error"></span><br><br>
+Email:<br>
+<input type="text" id="email"><br>
+<span id="emailError" class="error"></span><br><br>
+Password:<br>
+<input type="password" id="password"><br>
+<span id="passwordError" class="error"></span><br><br>
+Confirm Password:<br>
+<input type="password" id="confirmPassword"><br>
+<span id="confirmPasswordError" class="error"></span><br><br>
+Mobile Number:<br>
+<input type="text" id="mobile"><br>
+<span id="mobileError" class="error"></span><br><br>
+Date of Birth:<br>
+<input type="date" id="dob"><br>
+<span id="dobError" class="error"></span><br><br>
+Age:<br>
+<input type="text" id="age"><br>
+<span id="ageError" class="error"></span><br><br>
+Gender:<br>
+<input type="radio" name="gender" value="Male"> Male
+<input type="radio" name="gender" value="Female"> Female<br>
+<span id="genderError" class="error"></span><br><br>
+Address:<br>
+<textarea id="address" rows="3" cols="30"></textarea><br>
+<span id="addressError" class="error"></span><br><br>
+State:<br>
+<select id="state">
+    <option value="">Select State</option>
+    <option>Tamil Nadu</option>
+    <option>Kerala</option>
+    <option>Karnataka</option>
+    <option>Andhra Pradesh</option>
+</select><br>
+<span id="stateError" class="error"></span><br><br>
+<input type="checkbox" id="terms"> I agree to Terms & Conditions<br>
+<span id="termsError" class="error"></span><br><br>
+<input type="submit" value="Register">
+</form>
+<script>
+function validateForm() {
+    document.getElementById("nameError").innerHTML = "";
+    document.getElementById("usernameError").innerHTML = "";
+    document.getElementById("emailError").innerHTML = "";
+    document.getElementById("passwordError").innerHTML = "";
+    document.getElementById("confirmPasswordError").innerHTML = "";
+    document.getElementById("mobileError").innerHTML = "";
+    document.getElementById("dobError").innerHTML = "";
+    document.getElementById("ageError").innerHTML = "";
+    document.getElementById("genderError").innerHTML = "";
+    document.getElementById("addressError").innerHTML = "";
+    document.getElementById("stateError").innerHTML = "";
+    document.getElementById("termsError").innerHTML = "";
+    var name = document.getElementById("name").value;
+    var username = document.getElementById("username").value;
+    var email = document.getElementById("email").value;
+    var password = document.getElementById("password").value;
+    var confirmPassword = document.getElementById("confirmPassword").value;
+    var mobile = document.getElementById("mobile").value;
+    var dob = document.getElementById("dob").value;
+    var age = document.getElementById("age").value;
+    var gender = document.querySelector('input[name="gender"]:checked');
+    var address = document.getElementById("address").value;
+    var state = document.getElementById("state").value;
+    var terms = document.getElementById("terms").checked;
+    var valid = true;
+    if (name.length < 3) {
+        document.getElementById("nameError").innerHTML = "Minimum 3 characters";
+        valid = false;
+    }
+    if (username.length < 5) {
+        document.getElementById("usernameError").innerHTML = "Minimum 5 characters";
+        valid = false;
+    }
+    if (email == "" || !email.includes("@")) {
+        document.getElementById("emailError").innerHTML = "Invalid email";
+        valid = false;
+    }
+    if (password.length < 8 || !/\d/.test(password)) {
+        document.getElementById("passwordError").innerHTML = "8 chars & 1 number required";
+        valid = false;
+    }
+    if (password != confirmPassword) {
+        document.getElementById("confirmPasswordError").innerHTML = "Passwords do not match";
+        valid = false;
+    }
+    if (mobile.length != 10 || isNaN(mobile)) {
+        document.getElementById("mobileError").innerHTML = "10 digit number";
+        valid = false;
+    }
+    if (dob == "") {
+        document.getElementById("dobError").innerHTML = "Select DOB";
+        valid = false;
+    }
+    if (age < 18 || isNaN(age)) {
+        document.getElementById("ageError").innerHTML = "Age must be 18+";
+        valid = false;
+    }
+    if (gender == null) {
+        document.getElementById("genderError").innerHTML = "Select gender";
+        valid = false;
+    }
+    if (address.length < 5) {
+        document.getElementById("addressError").innerHTML = "Enter address";
+        valid = false;
+    }
+    if (state == "") {
+        document.getElementById("stateError").innerHTML = "Select state";
+        valid = false;
+    }
+    if (!terms) {
+        document.getElementById("termsError").innerHTML = "Accept terms";
+        valid = false;
+    }
+    if (valid) {
+        alert("Registration Successful");
+    }
+    return valid;
+}
+</script>
+
+</body>
+</html>
